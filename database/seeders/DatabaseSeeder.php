@@ -15,9 +15,19 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        // Jalankan seeder berurutan
+        $this->call([
+            UserSeeder::class,       // Data user
+            InstrukturSeeder::class, // Data instruktur
+            ProductSeeder::class,    // Data paket kursus
+        ]);
+
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'username' => 'test_user',
+            'gmail' => 'test@example.com',
+            'no_wa' => '081234567893',
+            'nama' => 'Test User',
+            'role' => 'peserta',
         ]);
     }
 }
