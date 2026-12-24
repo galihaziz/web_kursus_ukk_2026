@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 
 class PortalController extends Controller
 {
+    // Daftar kursus
     private function courses(): array
     {
         return [
             [
+                'id' => 1,
                 'title' => 'Fullstack Laravel 12',
                 'level' => 'Dasar',
                 'format' => 'Online',
@@ -23,6 +25,7 @@ class PortalController extends Controller
                 'accent' => 'blue',
             ],
             [
+                'id' => 2,
                 'title' => 'UI/UX Product Design',
                 'level' => 'Menengah',
                 'format' => 'Offline',
@@ -36,6 +39,7 @@ class PortalController extends Controller
                 'accent' => 'violet',
             ],
             [
+                'id' => 3,
                 'title' => 'Data Analytics Python',
                 'level' => 'Lanjutan',
                 'format' => 'Hybrid',
@@ -51,9 +55,10 @@ class PortalController extends Controller
         ];
     }
 
+    // Tampilkan dashboard
     public function dashboard()
     {
-        return view('pages.dashboard', [
+        return view('pages.student.dashboard', [
             'stats' => [
                 ['label' => 'Kursus aktif', 'value' => '2', 'note' => 'Sedang dipelajari', 'icon' => 'book'],
                 ['label' => 'Jam belajar', 'value' => '24 jam', 'note' => 'Bulan ini', 'icon' => 'clock'],
@@ -68,6 +73,7 @@ class PortalController extends Controller
         ]);
     }
 
+    // Tampilkan katalog
     public function catalog(Request $request)
     {
         $courses = collect($this->courses());
@@ -75,24 +81,27 @@ class PortalController extends Controller
 
         if ($search !== '') {
             $courses = $courses->filter(
+                // Cocokkan pencarian
                 fn (array $course) => str_contains(strtolower($course['title']), strtolower($search))
             );
         }
 
-        return view('pages.catalog', [
+        return view('pages.catalog.index', [
             'courses' => $courses->values(),
             'search' => $search,
         ]);
     }
 
+    // Tampilkan kursus saya
     public function myCourses()
     {
-        return view('pages.my-courses', ['courses' => array_slice($this->courses(), 0, 2)]);
+        return view('pages.student.my-courses', ['courses' => array_slice($this->courses(), 0, 2)]);
     }
 
+    // Tampilkan pesanan
     public function orders()
     {
-        return view('pages.orders', [
+        return view('pages.student.orders', [
             'orders' => [
                 ['code' => 'CH-2026-0182', 'course' => 'Fullstack Laravel 12', 'date' => '07 Des 2026', 'amount' => 1250000, 'status' => 'Menunggu pembayaran'],
                 ['code' => 'CH-2026-0148', 'course' => 'UI/UX Product Design', 'date' => '02 Des 2026', 'amount' => 950000, 'status' => 'Lunas'],
@@ -100,9 +109,10 @@ class PortalController extends Controller
         ]);
     }
 
+    // Tampilkan notifikasi
     public function notifications()
     {
-        return view('pages.notifications', [
+        return view('pages.student.notifications', [
             'notifications' => [
                 ['title' => 'Kelas akan segera dimulai', 'body' => 'Kursus Fullstack Laravel 12 dimulai hari ini pukul 09:00 WIB.', 'time' => '10 menit lalu', 'type' => 'calendar'],
                 ['title' => 'Pembayaran berhasil', 'body' => 'Pesanan UI/UX Product Design telah berhasil dibayar.', 'time' => 'Kemarin', 'type' => 'check'],
@@ -111,18 +121,21 @@ class PortalController extends Controller
         ]);
     }
 
+    // Tampilkan profil
     public function profile()
     {
-        return view('pages.profile');
+        return view('pages.student.profile');
     }
 
+    // Tampilkan login
     public function login()
     {
-        return view('pages.auth', ['mode' => 'login']);
+        return view('pages.auth.form', ['mode' => 'login']);
     }
 
+    // Tampilkan pendaftaran
     public function register()
     {
-        return view('pages.auth', ['mode' => 'register']);
+        return view('pages.auth.form', ['mode' => 'register']);
     }
 }

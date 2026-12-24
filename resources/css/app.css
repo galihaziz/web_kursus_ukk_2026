@@ -122,6 +122,15 @@ button { cursor: pointer; }
 .course-card-footer { margin-top: 14px; }
 .course-price { display: block; margin-bottom: 10px; color: #222738; font-size: 20px; letter-spacing: -.55px; }
 
+.checkout-panel { padding: 22px; }
+.course-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+.course-facts > div { min-width: 0; padding: 12px; border-radius: 7px; background: #f6f7fa; }
+.course-facts dt { margin-bottom: 5px; color: #8a90a0; font-size: 10px; }
+.course-facts dd { margin: 0; color: #424a5d; font-size: 11px; font-weight: 600; line-height: 1.5; }
+.checkout-panel { max-width: 760px; }
+.checkout-panel .panel-heading h2 { margin: 5px 0 0; color: #252a3a; font-size: 18px; }
+.checkout-facts { margin-bottom: 20px; }
+
 .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stat-card { display: flex; align-items: center; gap: 13px; min-height: 112px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .stat-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 42px; border-radius: 10px; background: #edf0ff; color: var(--blue); font-size: 20px; }
@@ -288,6 +297,8 @@ button { cursor: pointer; }
     .filter-chip { min-width: 0; padding: 0 10px; font-size: 10px; }
     .filter-divider { display: none; }
     .course-grid, .course-grid-compact { grid-template-columns: 1fr; gap: 13px; }
+    .checkout-panel { padding: 16px; }
+    .course-facts { grid-template-columns: 1fr; gap: 8px; }
     .course-art { height: 105px; }
     .stat-grid { grid-template-columns: 1fr; gap: 9px; }
     .stat-card { min-height: 85px; padding: 13px; }

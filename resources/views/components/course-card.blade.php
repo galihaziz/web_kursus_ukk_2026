@@ -23,7 +23,7 @@
         </div>
         <div class="course-card-footer">
             <strong class="course-price">Rp {{ number_format($course['price'], 0, ',', '.') }}</strong>
-            <a class="button button-primary button-block" href="{{ route('register') }}">
+            <a class="button button-primary button-block" href="{{ route('courses.show', $course['id']) }}">
                 {{ $course['quota'] > 0 ? 'Lihat Detail & Jadwal' : 'Lihat Detail Batch' }}
             </a>
         </div>
