@@ -10,7 +10,7 @@
             <table class="data-table">
                 <thead><tr><th>Pesanan</th><th>Kursus</th><th>Tanggal</th><th>Total</th><th>Status</th><th></th></tr></thead>
                 <tbody>
-                    @foreach ($orders as $order)
+                    @forelse ($orders as $order)
                         <tr>
                             <td><strong>{{ $order['code'] }}</strong></td>
                             <td>{{ $order['course'] }}</td>
@@ -19,10 +19,14 @@
                             <td><span class="status-pill {{ $order['status'] === 'Lunas' ? 'status-success' : 'status-warning' }}">{{ $order['status'] }}</span></td>
                             <td><a class="table-link" href="{{ route('catalog') }}">Detail</a></td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-12 text-center text-[#7D8494]">Belum ada pesanan untuk akun ini.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
-        <p class="table-footnote">Menampilkan {{ count($orders) }} pesanan terakhir</p>
+        <p class="table-footnote">Menampilkan {{ count($orders) }} pesanan</p>
     </div>
 @endsection

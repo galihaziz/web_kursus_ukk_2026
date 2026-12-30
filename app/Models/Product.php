@@ -19,6 +19,7 @@ class Product extends Model
     protected $fillable = [
         'id_user',
         'nama',
+        'kategori',
         'harga',
         'deskripsi',
         'durasi',
@@ -27,6 +28,31 @@ class Product extends Model
         'total_pertemuan',
         'silabus_singkat',
         'fasilitas',
+        'status',
+    ];
+
+    // Daftar kategori standar kursus
+    public const CATEGORIES = [
+        'Programming',
+        'Design',
+        'Data',
+        'Marketing',
+        'Bisnis',
+        'Bahasa',
+    ];
+
+    // Pilihan tingkat kursus
+    public const LEVELS = [
+        'Dasar',
+        'Menengah',
+        'Lanjutan',
+    ];
+
+    // Pilihan metode kelas
+    public const CLASS_FORMATS = [
+        'Online',
+        'Offline',
+        'Hybrid',
     ];
 
     // Konversi tipe kolom

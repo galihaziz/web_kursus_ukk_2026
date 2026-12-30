@@ -26,13 +26,13 @@ class Instruktur extends Model
         'status',
     ];
 
-    // Relasi ke akun pemilik di tabel users
+    // Relasi akun user
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
     }
 
-    // Scope filter instruktur berstatus aktif
+    // Filter instruktur aktif
     public function scopeAktif(Builder $query): Builder
     {
         return $query->where('status', 'aktif');

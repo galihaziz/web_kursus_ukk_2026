@@ -28,6 +28,27 @@
             <div><dt>Total biaya</dt><dd>Rp {{ number_format($course['price'], 0, ',', '.') }}</dd></div>
         </dl>
 
-        <p class="muted-copy">Anda sudah masuk dan dapat melanjutkan dari halaman pemesanan ini.</p>
+        @auth
+            <div class="form-grid" aria-label="Data pemesan">
+                <label class="field">
+                    <span>Nama lengkap</span>
+                    <input type="text" value="{{ auth()->user()->nama }}" readonly>
+                </label>
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" value="{{ auth()->user()->username }}" readonly>
+                </label>
+                <label class="field">
+                    <span>Email (Gmail)</span>
+                    <input type="email" value="{{ auth()->user()->gmail }}" readonly>
+                </label>
+                <label class="field">
+                    <span>Nomor WhatsApp</span>
+                    <input type="text" value="{{ auth()->user()->no_wa }}" readonly>
+                </label>
+            </div>
+        @endauth
+
+        <p class="muted-copy mt-4">Anda sudah masuk dan dapat melanjutkan dari halaman pemesanan ini.</p>
     </section>
 @endsection

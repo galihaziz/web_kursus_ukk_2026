@@ -30,19 +30,21 @@
                 <a class="flex h-10 items-center gap-3 rounded-md bg-[#EEF1FF] px-2.5 text-[13px] font-semibold !text-[#365EF4]" href="{{ route('catalog') }}" aria-current="page">
                     <span class="grid h-6 w-6 place-items-center rounded-md bg-[#DFE6FF] text-[10px] font-bold text-[#365EF4]">K</span>Katalog
                 </a>
-                <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('courses.index') }}">
-                    <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">S</span>Kursus Saya
-                </a>
-                <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('orders.index') }}">
-                    <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">P</span>Pesanan
-                </a>
-                <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('notifications.index') }}">
-                    <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">N</span>Notifikasi
-                </a>
-                <p class="mb-3 mt-8 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">Akun</p>
-                <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('profile') }}">
-                    <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">P</span>Profil
-                </a>
+                @auth
+                    <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('courses.index') }}">
+                        <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">S</span>Kursus Saya
+                    </a>
+                    <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('orders.index') }}">
+                        <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">P</span>Pesanan
+                    </a>
+                    <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('notifications.index') }}">
+                        <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">N</span>Notifikasi
+                    </a>
+                    <p class="mb-3 mt-8 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">Akun</p>
+                    <a class="flex h-10 items-center gap-3 rounded-md px-2.5 text-[13px] !text-slate-500 transition hover:bg-slate-50" href="{{ route('profile') }}">
+                        <span class="grid h-6 w-6 place-items-center rounded-md bg-[#F1F1EF] text-[10px] font-bold text-slate-500">P</span>Profil
+                    </a>
+                @endauth
             </nav>
         </aside>
 

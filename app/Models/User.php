@@ -13,6 +13,16 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    // Daftar role pengguna
+    public const ROLES = [
+        'admin',
+        'owner',
+        'kasir',
+        'instruktur',
+        'user',
+        'peserta',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -37,11 +47,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    // Konversi tipe kolom
     protected function casts(): array
     {
         return [
@@ -49,7 +55,7 @@ class User extends Authenticatable
         ];
     }
 
-    // Relasi ke profil instruktur di tabel instruktur
+    // Relasi profil instruktur
     public function instruktur(): HasOne
     {
         return $this->hasOne(Instruktur::class, 'id_user');

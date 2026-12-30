@@ -8,9 +8,7 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
+    // Jalankan seeder database
     public function run(): void
     {
         // User::factory(10)->create();
@@ -19,6 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,       // Data user
             InstrukturSeeder::class, // Data instruktur
+            CourseMasterSeeder::class, // Data master kursus
             ProductSeeder::class,    // Data paket kursus
         ]);
 

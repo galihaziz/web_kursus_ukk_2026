@@ -11,6 +11,7 @@ class ProductSeeder extends Seeder
     /**
      * Run the database seeds.
      */
+    // Isi data produk
     public function run(): void
     {
         $instructorId = DB::table('users')
@@ -28,7 +29,7 @@ class ProductSeeder extends Seeder
                 'harga' => 150000.00,
                 'deskripsi' => 'Belajar dasar framework Laravel untuk pemula.',
                 'durasi' => '4 Minggu',
-                'level' => 'Pemula',
+                'level' => 'Dasar',
                 'metode_kelas' => 'Online',
                 'total_pertemuan' => 8,
                 'silabus_singkat' => 'Dasar PHP, routing, controller, dan database Laravel.',

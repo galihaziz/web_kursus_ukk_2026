@@ -18,20 +18,23 @@
         <a class="nav-link {{ request()->routeIs('catalog', 'home') ? 'is-active' : '' }}" href="{{ route('catalog') }}">
             <span class="nav-icon">K</span><span>Katalog</span>
         </a>
-        <a class="nav-link {{ request()->routeIs('courses.*') ? 'is-active' : '' }}" href="{{ route('courses.index') }}">
-            <span class="nav-icon">S</span><span>Kursus Saya</span>
-        </a>
-        <a class="nav-link {{ request()->routeIs('orders.*') ? 'is-active' : '' }}" href="{{ route('orders.index') }}">
-            <span class="nav-icon">P</span><span>Pesanan</span>
-        </a>
-        <a class="nav-link {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}" href="{{ route('notifications.index') }}">
-            <span class="nav-icon">N</span><span>Notifikasi</span><span class="nav-count">2</span>
-        </a>
 
-        <p class="nav-label nav-label-account">Akun</p>
-        <a class="nav-link {{ request()->routeIs('profile') ? 'is-active' : '' }}" href="{{ route('profile') }}">
-            <span class="nav-icon">P</span><span>Profil</span>
-        </a>
+        @auth
+            <a class="nav-link {{ request()->routeIs('courses.*') ? 'is-active' : '' }}" href="{{ route('courses.index') }}">
+                <span class="nav-icon">S</span><span>Kursus Saya</span>
+            </a>
+            <a class="nav-link {{ request()->routeIs('orders.*') ? 'is-active' : '' }}" href="{{ route('orders.index') }}">
+                <span class="nav-icon">P</span><span>Pesanan</span>
+            </a>
+            <a class="nav-link {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}" href="{{ route('notifications.index') }}">
+                <span class="nav-icon">N</span><span>Notifikasi</span><span class="nav-count">2</span>
+            </a>
+
+            <p class="nav-label nav-label-account">Akun</p>
+            <a class="nav-link {{ request()->routeIs('profile') ? 'is-active' : '' }}" href="{{ route('profile') }}">
+                <span class="nav-icon">P</span><span>Profil</span>
+            </a>
+        @endauth
     </nav>
 
     <div class="sidebar-help">

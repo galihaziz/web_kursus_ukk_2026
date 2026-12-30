@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    // Cek autentikasi dan kecocokan role user sebelum lanjut ke route
+    // Cek role user
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         // Ambil user yang sedang login

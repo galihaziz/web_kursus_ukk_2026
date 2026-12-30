@@ -61,11 +61,16 @@ class CourseController extends Controller
     {
         try {
             if (Schema::hasTable('products')) {
-                $products = Product::query()
+                $productsQuery = Product::query()
                     ->with(['jadwalKursus' =>
                         // Urutkan jadwal
-                        fn ($query) => $query->with('instruktur')->orderBy('tanggal_mulai')])
-                    ->get();
+                        fn ($query) => $query->with('instruktur')->orderBy('tanggal_mulai')]);
+
+                if (Schema::hasColumn('products', 'status')) {
+                    $productsQuery->where('status', 'aktif');
+                }
+
+                $products = $productsQuery->get();
 
                 if ($products->isNotEmpty()) {
                     return $products->map(
@@ -113,7 +118,7 @@ class CourseController extends Controller
         return [
             'id' => $product->id,
             'title' => $product->nama,
-            'level' => $product->level,
+            'level' => strtolower((string) $product->level) === 'pemula' ? 'Dasar' : $product->level,
             'format' => $product->metode_kelas,
             'duration' => "{$product->total_pertemuan} Pertemuan • {$product->durasi}",
             'total_meetings' => $product->total_pertemuan,

@@ -9,9 +9,7 @@ use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    // Isi data user
     public function run(): void
     {
         DB::table('users')->insert([
@@ -22,6 +20,26 @@ class UserSeeder extends Seeder
                 'nama' => 'Admin Kursus',
                 'password' => Hash::make('password123'), // Jangan simpan password plain text
                 'role' => 'admin',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'username' => 'owner_kursus',
+                'gmail' => 'owner@kursus.test',
+                'no_wa' => '081234567894',
+                'nama' => 'Owner Kursus',
+                'password' => Hash::make('password123'),
+                'role' => 'owner',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'username' => 'kasir_kursus',
+                'gmail' => 'kasir@kursus.test',
+                'no_wa' => '081234567895',
+                'nama' => 'Kasir Kursus',
+                'password' => Hash::make('password123'),
+                'role' => 'kasir',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

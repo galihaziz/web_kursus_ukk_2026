@@ -25,8 +25,22 @@
                     <button class="sr-only" type="submit">Cari</button>
                 </form>
                 <div class="topbar-actions">
-                    <a class="button button-quiet" href="{{ route('login') }}">Masuk</a>
-                    <a class="button button-primary" href="{{ route('register') }}">Daftar Akun</a>
+                    @auth
+                        @if (in_array(auth()->user()->role, ['admin', 'owner'], true))
+                            <a class="button button-quiet" href="{{ route('admin.dashboard') }}">Panel Admin</a>
+                        @elseif (in_array(auth()->user()->role, ['user', 'peserta'], true))
+                            <a class="button button-quiet" href="{{ route('dashboard') }}">{{ auth()->user()->nama }}</a>
+                        @else
+                            <a class="button button-quiet" href="{{ route('catalog') }}">{{ auth()->user()->nama }}</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button class="button button-primary" type="submit">Keluar</button>
+                        </form>
+                    @else
+                        <a class="button button-quiet" href="{{ route('login') }}">Masuk</a>
+                        <a class="button button-primary" href="{{ route('register') }}">Daftar Akun</a>
+                    @endauth
                 </div>
             </header>
             <main class="page-content">

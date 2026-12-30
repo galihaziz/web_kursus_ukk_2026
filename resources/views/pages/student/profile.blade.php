@@ -12,17 +12,16 @@
         </aside>
         <section class="panel profile-panel" id="informasi">
             <div class="profile-summary">
-                <div class="avatar avatar-large">BP</div>
-                <div><h2>Budi Pratama</h2><p>Peserta sejak Desember 2026</p></div>
+                <div class="avatar avatar-large">{{ strtoupper(substr(auth()->user()->nama, 0, 1)) }}</div>
+                <div><h2>{{ auth()->user()->nama }}</h2><p>{{ ucfirst(auth()->user()->role) }} sejak {{ auth()->user()->created_at?->translatedFormat('F Y') }}</p></div>
                 <button class="button button-quiet" type="button">Ubah foto</button>
             </div>
             <div class="form-grid">
-                <label class="field"><span>Nama lengkap</span><input type="text" value="Budi Pratama"></label>
-                <label class="field"><span>Email</span><input type="email" value="budi@example.com"></label>
-                <label class="field"><span>Nomor telepon</span><input type="tel" value="+62 812 3456 7890"></label>
-                <label class="field"><span>Peran</span><input type="text" value="Peserta" readonly></label>
+                <label class="field"><span>Nama lengkap</span><input type="text" value="{{ auth()->user()->nama }}" readonly></label>
+                <label class="field"><span>Email</span><input type="email" value="{{ auth()->user()->gmail }}" readonly></label>
+                <label class="field"><span>Nomor telepon</span><input type="tel" value="{{ auth()->user()->no_wa }}" readonly></label>
+                <label class="field"><span>Peran</span><input type="text" value="{{ ucfirst(auth()->user()->role) }}" readonly></label>
             </div>
-            <div class="profile-actions"><button class="button button-primary" type="button">Simpan perubahan</button></div>
         </section>
     </div>
 @endsection

@@ -23,8 +23,20 @@ return Application::configure(basePath: dirname(__DIR__))
         // Arahkan tamu yang belum login ke halaman masuk
         $middleware->redirectGuestsTo(fn () => route('login'));
 
-        // Arahkan user yang sudah login dari halaman guest ke dashboard
-        $middleware->redirectUsersTo(fn () => route('dashboard'));
+        // Arahkan user login
+        $middleware->redirectUsersTo(function ($request) {
+            $role = $request->user()?->role;
+
+            if (in_array($role, ['admin', 'owner'], true)) {
+                return route('admin.dashboard');
+            }
+
+            if (in_array($role, ['user', 'peserta'], true)) {
+                return route('dashboard');
+            }
+
+            return route('catalog');
+        });
     })
     // Konfigurasi penanganan error
     ->withExceptions(function (Exceptions $exceptions) {
